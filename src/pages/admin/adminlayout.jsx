@@ -9,6 +9,13 @@ function Adminlayout(){
                 <Link to ={"adminsettings"}>adminsettings</Link>
                 <Link to ={"adminuserdetail"}>adminuserdetail</Link>
             </nav>
+
+
+
+
+
+
+            
             <Outlet/>
         </div>
     )
