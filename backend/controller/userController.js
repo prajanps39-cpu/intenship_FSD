@@ -1,5 +1,8 @@
 const User = require("../model/user")
 const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 const registerUser = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
@@ -21,6 +24,7 @@ const registerUser = async(req, res) =>{
                 
             })
         }
+
         const hasedpassword=await bcrypt.hash(password,10)
 
         const data = new User({
@@ -29,8 +33,10 @@ const registerUser = async(req, res) =>{
             password:hasedpassword ,
             age
         })
+        console.log(data)
 
         await data.save()
+        console.log("after save")
         res.status(200).json({
             success: true,
             message: "Data stored successfully",
@@ -38,7 +44,7 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
-        if(!hasedpassword){
+        if(error.message === "validationError"){
             res.status(400).json({
                 success:false,
                 message:error.message
@@ -74,9 +80,21 @@ const loginUser = async(req,res) =>{
                 message:"no user id found"
             })
         }
+         const token = jwt.sign({
+            id:user._id,
+            role:"user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn:"1d"
+            
+
+        }
+    )
+    console.log(token)
         res.status(200).json({
                 success: true,
         message: "login success",
+        token:  token,
         user: {
             id: user._id,
             name: user.name,
@@ -85,9 +103,10 @@ const loginUser = async(req,res) =>{
         }
         })
     } catch(error){
-        res.status(500).json({
+        console.error("Login error:", error.stack)
+        return res.status(500).json({
               success:false,
-            message: error
+            message: error.message
         })
     }
 
