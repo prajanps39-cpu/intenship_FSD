@@ -3,20 +3,22 @@ import { useLocation } from "react-router-dom"
 import API from '../component/api'
 
 function Dashboard(){
-    const location = useLocation();
     const[userdata, setUserdata] = useState("");
     //function displaydata(){
         //setUserdata(location.state);
         //console.log(userdata)
     //}
     useEffect(()=>{
-        setUserdata(location.state)
     },[])
+    const checkendpoint=async()=>{
+        const response=await API.get("/api/get")
+        console.log(response.data)
+    }
     return(
         <div>
             <h1 className="text-green-500">this content is from dashboard</h1>
-            <div>{userdata.name}</div>
-            <div>{userdata.password}</div>
+            <div>name</div>
+            <div>email</div>
             <button onClick={checkendpoint}>getinfo</button>
         </div>
     )
