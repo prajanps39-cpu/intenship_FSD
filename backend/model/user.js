@@ -27,6 +27,11 @@ const userSchema = new mongoose.Schema({
         require:true,
         type:Number,
         
+    },
+    role:{
+        type:String,
+        default:"user"
+
     }
 })
 module.exports = mongoose.model("User",userSchema)
