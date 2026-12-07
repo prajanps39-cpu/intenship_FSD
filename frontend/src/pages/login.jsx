@@ -33,12 +33,12 @@ function Login() {
             if(response.data.success === true){
                 localStorage.setItem("token",response.data.token)
                 const decode = jwtDecode(response.data.token)
-                if(decode.role == "admin"){
+                if(decode.role === "admin"){
                     alert("login successfull")
-                    navigate("./admin/admindashboard"),{state:response.data.user}
+                    navigate("/admin/admindashboard"),{state:response.data.user}
                 }else{
                     alert("login successfull")
-                    navigate("./dashboard"),{state:response.data.user}
+                    navigate("/dashboard"),{state:response.data.user}
                 }
             }
         } catch(error){

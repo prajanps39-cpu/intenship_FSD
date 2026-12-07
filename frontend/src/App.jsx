@@ -1,3 +1,9 @@
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
 import Login from './pages/login'
 import Projects from './pages/projects'
 import Tasks from './pages/tasks'
@@ -6,11 +12,7 @@ import Client from './pages/client'
 import Dashboard from './pages/dashboard'
 import Settings from './pages/settings'
 import Team from './pages/team'
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+
 import Register from './pages/register'
 import Adminlayout from './pages/admin/adminlayout'
 import Adminsettings from './pages/admin/adminsettings'
