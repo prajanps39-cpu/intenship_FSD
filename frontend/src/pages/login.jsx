@@ -52,10 +52,10 @@ function Login() {
 
             <form onSubmit={handleSubmit} className="space-y-0">
                 <label>email:</label>
-                <input type="email" required id ="username"placeholder="Enter email" name="email" onChange={handleChange}  className="w-full border rounded-lg p-3"/>
+                <input type="email" required id ="username"placeholder="Enter email." name="email" onChange={handleChange}  className="w-full border rounded-lg p-3"/>
                 <br /><br />
                 <label>Password:</label>
-                <input type="password" required id= "password" placeholder="Enter password" name="password" onChange={handleChange} className="w-full border rounded-lg p-3" />
+                <input type="password" required id= "password" placeholder="Enter password." name="password" onChange={handleChange} className="w-full border rounded-lg p-3" />
                 <br /><br />
                 <button type="submit" >Login</button>
             </form>
