@@ -14,7 +14,8 @@ const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 
 const allowedorigins=[
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "productreviewsystem.vercel.app"
 
 ];
 const corsOption = {
