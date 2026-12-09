@@ -15,8 +15,9 @@ const limiter = require("./middleware/ratelimitmiddleware")
 
 const allowedorigins=[
     "http://localhost:5173",
-    "productreviewsystem.vercel.app",
-    "https://productreviewsystem-git-master-firee2.vercel.app"
+    
+    "https://intenship-fsd-cyqe.vercel.app"
+    
 
 ];
 const corsOption = {
