@@ -18,6 +18,8 @@ import Adminlayout from './pages/admin/adminlayout'
 import Adminsettings from './pages/admin/adminsettings'
 import Admindashboard from './pages/admin/admindashboard'
 import Adminuserdetails from './pages/admin/adminuserdetail'
+import AdminTasks from './pages/admin/admintasks'
+import AdminTeams from './pages/admin/adminteams'
 function App() {
   
   
@@ -38,6 +40,8 @@ function App() {
         <Route path='admindashboard' element={<Admindashboard/>}/>
         <Route path='adminsettings' element={<Adminsettings/>}/>
         <Route path='adminuserdetail' element={<Adminuserdetails/>}/>
+        <Route path='tasks' element={<AdminTasks/>}/>
+        <Route path='teams' element={<AdminTeams/>}/>
       </Route>
       </Routes>
     </BrowserRouter>

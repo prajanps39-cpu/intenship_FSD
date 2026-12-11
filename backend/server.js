@@ -10,6 +10,8 @@ connectDB()
 
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
+const taskRoutes = require("./routes/taskRoutes")
+const teamRoutes = require("./routes/teamRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 
@@ -33,14 +35,16 @@ const corsOption = {
         }
     },
     methods:["GET","POST","PUT","DELETE","PATCH"],
-    allowedHeaders:["Content-Type ","Authorization"]
+    allowedHeaders:["Content-Type","Authorization"]
 }
 app.use(cors(corsOption))
 app.use(express.json())
 
 
-app.use("/api/users", limiter, userRoutes);
+app.use("/api/users", userRoutes);
 app.use("/api/auth" , limiter ,authRoutes)
+app.use("/api/tasks", taskRoutes);
+app.use("/api/teams", teamRoutes);
 app.use(errormiddleware)
 
 app.get("/api/get", (req, res) => {
